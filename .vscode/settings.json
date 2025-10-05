@@ -1,0 +1,8 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+  // Optional: if you still see validation errors, set css.validate to false
+  // but leave it enabled so other CSS diagnostics still work.
+  // "css.validate": false
+}

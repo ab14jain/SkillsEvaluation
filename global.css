@@ -1,0 +1,110 @@
+/* stylelint-disable */
+/*
+  Minimal global stylesheet for the app. Uses Tailwind/PostCSS at-rules
+  (@tailwind, @apply) and defines CSS variables used by the theme.
+  Keep this file PostCSS-friendly: single set of @tailwind directives
+  and proper, well-formed CSS blocks.
+*/
+
+/**
+ * Import fonts (must come before other rules)
+ */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Theme colors as HSL tokens (used by Tailwind theme if configured) */
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    --primary: 150 100% 22%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 97%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 66 100% 50%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 150 100% 22%;
+
+    --radius: 0.375rem;
+
+    /* Sidebar bg token used in some layouts */
+    --sidebar-background: 240 5.9% 10%;
+  }
+
+  /* Dark mode overrides (toggle by adding .dark to <html> or <body>) */
+  .dark {
+    --background: 234 18% 12%;
+    --foreground: 210 40% 98%;
+
+    --card: 234 18% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 234 18% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 248 96% 74%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 233 16% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 233 16% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 252 32% 22%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 233 16% 22%;
+    --input: 233 16% 22%;
+    --ring: 248 96% 74%;
+  }
+
+  /* Basic sensible defaults */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    /* These utility names (bg-background/text-foreground) require matching
+       Tailwind config mapping; if you don't have that, replace with vars. */
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .animate-in { animation-duration: 0.3s; animation-fill-mode: both; }
+  .fade-in { animation-name: fadeIn; }
+  @keyframes fadeIn { from { opacity:0; transform:scale(.95) } to { opacity:1; transform:scale(1) } }
+}
